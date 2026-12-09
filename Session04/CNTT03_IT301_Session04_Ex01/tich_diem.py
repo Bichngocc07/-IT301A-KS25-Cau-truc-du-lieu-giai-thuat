@@ -1,44 +1,81 @@
+
 """Nghiệp vụ thẻ thành viên Highlands Coffee: lịch sử hóa đơn của một hội viên.
 
-Lịch sử là list số tiền các hóa đơn (đồng), cũ trước mới sau. Các hàm tính toán viết bằng ĐỆ QUY, không dùng vòng lặp.
+Lịch sử là list số tiền các hóa đơn (đồng), cũ trước mới sau.
+Các hàm tính toán viết bằng đệ quy, không dùng vòng lặp.
 """
 
 SAMPLE_BILLS = [45000, 120000, 59000, 35000, 210000, 65000]
 
 
 def make_bills():
-    """Có sẵn. Trả về bản sao lịch sử mẫu."""
+    """Trả về bản sao lịch sử mẫu."""
     return SAMPLE_BILLS[:]
 
 
 def money(amount):
-    """Có sẵn. 120000 -> "120.000đ"."""
+    """Định dạng tiền: 120000 -> 120.000đ."""
     return f"{amount:,}".replace(",", ".") + "đ"
 
 
 def total_points(bills):
-    """Tổng điểm: mỗi hóa đơn được (số tiền // 10000) điểm. Đệ quy, không vòng lặp."""
-    raise NotImplementedError
+    """Tính tổng điểm bằng đệ quy."""
+    if len(bills) == 0:
+        return 0
+
+    return bills[0] // 10000 + total_points(bills[1:])
 
 
 def count_big(bills, threshold):
-    """Số hóa đơn có số tiền >= threshold. Đệ quy, không vòng lặp."""
-    raise NotImplementedError
+    """Đếm hóa đơn có số tiền lớn hơn hoặc bằng ngưỡng."""
+    if len(bills) == 0:
+        return 0
+
+    if bills[0] >= threshold:
+        return 1 + count_big(bills[1:], threshold)
+
+    return count_big(bills[1:], threshold)
 
 
 def largest(bills):
-    """Hóa đơn lớn nhất; lịch sử rỗng trả None. Đệ quy, không vòng lặp, không dùng max()."""
-    raise NotImplementedError
+    """Tìm hóa đơn lớn nhất bằng đệ quy."""
+    if len(bills) == 0:
+        return None
+
+    if len(bills) == 1:
+        return bills[0]
+
+    max_tail = largest(bills[1:])
+
+    if bills[0] > max_tail:
+        return bills[0]
+
+    return max_tail
 
 
 def add_bill(bills, amount_text):
-    """Thêm hóa đơn vào cuối lịch sử, trả về số tiền. Lỗi (lịch sử giữ nguyên):
-    "Số tiền phải là số nguyên từ 1.000 đến 5.000.000"."""
-    raise NotImplementedError
+    """Thêm hóa đơn hợp lệ vào cuối lịch sử."""
+    try:
+        amount = int(amount_text)
+
+        # Không chấp nhận chuỗi không phải số nguyên
+        if str(amount) != str(amount_text).strip():
+            raise ValueError
+
+        if amount < 1000 or amount > 5000000:
+            raise ValueError
+
+    except (ValueError, TypeError):
+        raise ValueError(
+            "Số tiền phải là số nguyên từ 1.000 đến 5.000.000"
+        )
+
+    bills.append(amount)
+    return amount
 
 
 def tier(points):
-    """Có sẵn. Hạng thẻ theo điểm: dưới 50 "Thành viên", từ 50 "Bạc", từ 100 "Vàng", từ 200 "Kim cương"."""
+    """Xếp hạng thẻ thành viên."""
     if points >= 200:
         return "Kim cương"
     elif points >= 100:
