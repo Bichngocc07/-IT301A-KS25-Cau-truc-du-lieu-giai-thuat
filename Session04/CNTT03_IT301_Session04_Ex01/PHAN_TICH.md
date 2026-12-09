@@ -1,13 +1,4 @@
 # Phân tích và thiết kế: thẻ thành viên Highlands
-
-## 1. Input / Output
-
-| Chức năng | Dữ liệu nhập (kiểu) | Kết quả in ra khi hợp lệ | Thông báo trong các bẫy |
-|---|---|---|---|
-| Xem lịch sử và điểm | | | |
-| Thêm hóa đơn | | | | |
-| # Phân tích và thiết kế: thẻ thành viên Highlands
-
 ## 1. Input / Output
 
 | Chức năng | Dữ liệu nhập (kiểu) | Kết quả in ra khi hợp lệ | Thông báo trong các bẫy |
@@ -28,7 +19,6 @@
    -Chọn 4: Tìm hóa đơn lớn nhất.
    -Chọn 5: In lời chào và kết thúc chương trình.
  5.Nếu lựa chọn hoặc dữ liệu sai, in thông báo lỗi và quay lại menu.
-
 ## 3. Ba hàm đệ quy
 
 | Hàm | Trường hợp cơ sở | Bước đệ quy | Vì sao dừng |
@@ -42,15 +32,3 @@ Chuỗi lời gọi của total_points([45000, 120000, 59000]):
 ## 4. Hội viên có 5.000 hóa đơn
 |  | | | |
 ## 2. Luồng chương trình
-
-## 3. Ba hàm đệ quy
-
-| Hàm | Trường hợp cơ sở | Bước đệ quy | Vì sao dừng |
-|---|---|---|---|
-| total_points | | | |
-| count_big | | | |
-| largest | | | |
-
-Chuỗi lời gọi của total_points([45000, 120000, 59000]):
-
-## 4. Hội viên có 5.000 hóa đơn
