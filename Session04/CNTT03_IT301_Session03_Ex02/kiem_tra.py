@@ -161,7 +161,6 @@ KEYS = [
     '5',
 ]
 
-
 if __name__ == "__main__":
     passed = 0
     for name, check in CHECKS:
