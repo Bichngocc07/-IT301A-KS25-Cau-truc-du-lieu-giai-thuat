@@ -31,4 +31,3 @@ Chuỗi lời gọi của total_points([45000, 120000, 59000]):
 
 ## 4. Hội viên có 5.000 hóa đơn
 |  | | | |
-## 2. Luồng chương trình
