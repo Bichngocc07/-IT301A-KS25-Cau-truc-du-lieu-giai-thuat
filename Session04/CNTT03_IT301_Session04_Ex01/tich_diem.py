@@ -41,8 +41,9 @@ def tier(points):
     """Có sẵn. Hạng thẻ theo điểm: dưới 50 "Thành viên", từ 50 "Bạc", từ 100 "Vàng", từ 200 "Kim cương"."""
     if points >= 200:
         return "Kim cương"
-    if points >= 100:
+    elif points >= 100:
         return "Vàng"
-    if points >= 50:
+    elif points >= 50:
         return "Bạc"
-    return "Thành viên"
+    else:
+        return "Thành viên"
