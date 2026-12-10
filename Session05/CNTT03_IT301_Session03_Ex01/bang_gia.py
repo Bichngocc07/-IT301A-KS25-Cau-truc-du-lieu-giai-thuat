@@ -1,41 +1,37 @@
+"""Hàng chờ yêu cầu đặt xe GrabCar tại sân bay."""
+class RideQueue:
+    def __init__(self):
+        self._items = []
 
-"""Bảng giá cước GrabBike theo từng km."""
+    def join(self, code):
+        self._items.append(code)
 
-class FareTable:
-    # get(i) là giá của km thứ i + 1 (chỉ số bắt đầu từ 0).
-    # get, set ngoài phạm vi báo IndexError.
-    # set chỉ thay giá, không đổi số mức.
+    def serve(self):
+        if not self._items:
+            return None
+        return self._items.pop(0)
 
-    def __init__(self, fares):
-        self._data = list(fares)
+    def position(self, code):
+        if code not in self._items:
+            return None
+        return self._items.index(code) + 1
 
-    def _check(self, i):
-        if i < 0 or i >= self.size():
-            raise IndexError("Chỉ số ngoài phạm vi bảng giá")
-
-    def get(self, i):
-        self._check(i)
-        return self._data[i]
-
-    def set(self, i, value):
-        self._check(i)
-        self._data[i] = value
+    def cancel(self, code):
+        if code not in self._items:
+            return False
+        self._items.remove(code)
+        return True
 
     def size(self):
-        return len(self._data)
-
-    def last(self):
-        return self.get(self.size() - 1)
+        return len(self._items)
 
 
 if __name__ == "__main__":
-    table = FareTable([12000, 10000, 9000, 8000])
-    print("Giá km đầu:", table.get(0))
-    print("Số mức giá:", table.size())
-    print("Giá mức cuối:", table.last())
-    table.set(1, 11000)
-    print("Sau khi sửa giá km thứ hai:", [table.get(i) for i in range(table.size())], "| số mức:", table.size())
-    try:
-        table.get(4)
-    except IndexError as error:
-        print("Đọc mức thứ năm:", error)
+    q = RideQueue()
+    for code in ("YC01", "YC02", "YC03", "YC04"):
+        q.join(code)
+    print("Phục vụ:", q.serve(), q.serve())
+    print("Vị trí của YC04:", q.position("YC04"))
+    print("Vị trí của YC09:", q.position("YC09"))
+    print("Hủy YC03:", q.cancel("YC03"), "| hủy YC09:", q.cancel("YC09"))
+    print("Phục vụ:", q.serve(), "| tiếp:", q.serve(), "| còn lại:", q.size())
